@@ -1,0 +1,164 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/fraunces/opsz-italic.css';
+@import '@fontsource-variable/figtree';
+@import '@fontsource-variable/anek-devanagari';
+
+/*
+  Vaani design tokens.
+  White page, soft colour behind frosted glass, one warm accent.
+  Text is always solid ink: size and weight make the hierarchy, never grey.
+  Hindi words fall through to Anek Devanagari in both font stacks.
+*/
+@theme {
+  --font-display: 'Fraunces Variable', 'Anek Devanagari Variable', Georgia, serif;
+  --font-sans: 'Figtree Variable', 'Anek Devanagari Variable', system-ui, sans-serif;
+
+  --color-ink: #15130f;
+  --color-paper: #ffffff;
+  --color-ember: #e8502e;
+  --color-ember-deep: #c93d1f;
+  --color-leaf: #1c8a4b;
+  --color-leaf-deep: #136c39;
+  --color-sky: #2a3a94;
+  --color-whatsapp: #1fa855;
+  --color-meesho: #9f2089;
+
+  --color-wash-butter: #fff1cc;
+  --color-wash-sky: #e5ecff;
+
+  --animate-rise: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pop: pop 0.4s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  --animate-ring: ring 1.8s ease-out infinite;
+  --animate-bar: bar 0.9s ease-in-out infinite;
+  --animate-nudge: nudge 1.8s ease-in-out infinite;
+  --animate-sheet: sheet 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-fade: fade 0.25s ease both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes ring {
+    from { transform: scale(1); opacity: 0.4; }
+    to { transform: scale(1.55); opacity: 0; }
+  }
+  @keyframes bar {
+    0%, 100% { transform: scaleY(0.35); }
+    50% { transform: scaleY(1); }
+  }
+  @keyframes nudge {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(232 80 46 / 0.45); }
+    50% { box-shadow: 0 0 0 12px rgb(232 80 46 / 0); }
+  }
+  @keyframes sheet {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.5;
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Frosted glass over the soft colour wash behind the page. */
+  .glass {
+    background: rgb(255 255 255 / 0.6);
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+    backdrop-filter: blur(24px) saturate(170%);
+    border: 1px solid rgb(255 255 255 / 0.95);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.9),
+      0 0 0 1px rgb(21 19 15 / 0.06),
+      0 18px 40px -22px rgb(21 19 15 / 0.25),
+      0 2px 6px rgb(21 19 15 / 0.03);
+  }
+  .glass-strong {
+    background: rgb(255 255 255 / 0.84);
+  }
+  /*
+    A sheet of cells divided by hairlines. Each cell draws its right and bottom
+    line inside its own edge. The frame is an outline on top, so the lines on
+    the outer edge meet it instead of doubling it.
+  */
+  .spec {
+    display: grid;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 24px;
+    outline: 1px solid rgb(21 19 15 / 0.13);
+    outline-offset: -1px;
+    box-shadow: 0 1px 2px rgb(21 19 15 / 0.04), 0 14px 34px -22px rgb(21 19 15 / 0.22);
+  }
+  .spec > * {
+    box-shadow: inset -1px 0 0 0 rgb(21 19 15 / 0.13), inset 0 -1px 0 0 rgb(21 19 15 / 0.13);
+  }
+  .surface {
+    background: #fff;
+    border: 1px solid rgb(21 19 15 / 0.1);
+    box-shadow: 0 1px 2px rgb(21 19 15 / 0.04), 0 14px 34px -22px rgb(21 19 15 / 0.22);
+  }
+  /* Serif display type with a tight, editorial setting. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 480;
+    letter-spacing: -0.022em;
+    line-height: 1.02;
+    font-variation-settings: 'opsz' 144;
+  }
+  .digits {
+    font-family: var(--font-display);
+    font-weight: 560;
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  /* Small capital label above a value. Solid ink, set apart by size and spacing. */
+  .eyebrow {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
